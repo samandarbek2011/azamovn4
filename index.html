@@ -1,0 +1,3129 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple — Innovatsiya va Mukammallik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET (APPLE MINIMALIST PALETTE)
+       ========================================================================== */
+    :root {
+      --bg-light: #fbfbfd;
+      --bg-white: #ffffff;
+      --bg-card-light: #f5f5f7;
+      --bg-dark: #000000;
+      --bg-dark-elevated: #161617;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-light: #f5f5f7;
+      --text-light-muted: #86868b;
+      --accent-blue: #0071e3;
+      --accent-blue-hover: #0077ed;
+      --accent-green: #28cd41;
+      --accent-red: #ff3b30;
+      --border-light: rgba(0, 0, 0, 0.08);
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --glass-light: rgba(251, 251, 253, 0.82);
+      --glass-dark: rgba(22, 22, 23, 0.82);
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.18);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 980px;
+      --nav-height: 52px;
+      --transition-fast: 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+      --transition-smooth: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-light);
+      color: var(--text-primary);
+      line-height: 1.47059;
+      letter-spacing: -0.022em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      outline: none;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       2. STICKY GLASSMORPHIC NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      background: var(--glass-dark);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border-dark);
+      z-index: 1000;
+      transition: background var(--transition-fast);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      color: #f5f5f7;
+      opacity: 0.92;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+      padding: 6px;
+    }
+
+    .nav-logo:hover {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: rgba(245, 245, 247, 0.82);
+      letter-spacing: -0.01em;
+      transition: color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-icon-btn {
+      background: transparent;
+      border: none;
+      color: rgba(245, 245, 247, 0.85);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .nav-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .bag-badge {
+      position: absolute;
+      top: 2px;
+      right: 1px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bag-badge.visible {
+      transform: scale(1);
+    }
+
+    /* Language Dropdown */
+    .lang-wrapper {
+      position: relative;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f5f5f7;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 190px;
+      background: rgba(28, 28, 30, 0.95);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px) scale(0.97);
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1100;
+    }
+
+    .lang-dropdown.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .lang-option {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #f5f5f7;
+      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--transition-fast);
+    }
+
+    .lang-option:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .lang-option.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    /* Register / User Button in Navbar */
+    .nav-auth-btn {
+      background: #ffffff;
+      color: #1d1d1f;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .nav-auth-btn:hover {
+      background: #e8e8ed;
+      transform: scale(1.03);
+    }
+
+    .user-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 10px 4px 6px;
+      border-radius: var(--radius-pill);
+      color: #f5f5f7;
+      font-size: 12px;
+    }
+
+    .user-pill.visible {
+      display: inline-flex;
+    }
+
+    .user-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logout-mini-btn {
+      background: transparent;
+      border: none;
+      color: #ff6961;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-weight: 500;
+    }
+
+    /* Hamburger Button */
+    .hamburger-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 36px;
+      height: 36px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: #f5f5f7;
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .hamburger-btn.open span:nth-child(1) {
+      transform: translateY(3.25px) rotate(45deg);
+    }
+
+    .hamburger-btn.open span:nth-child(2) {
+      transform: translateY(-3.25px) rotate(-45deg);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      width: 100%;
+      height: calc(100vh - var(--nav-height));
+      background: rgba(16, 16, 18, 0.97);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      z-index: 999;
+      padding: 28px 28px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-16px);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-nav-list a {
+      display: block;
+      font-size: 26px;
+      font-weight: 600;
+      color: #f5f5f7;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .mobile-nav-list a:hover {
+      color: var(--accent-blue);
+      transform: translateX(6px);
+    }
+
+    .mobile-drawer-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .mobile-lang-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-lang-chip {
+      flex: 1;
+      min-width: 90px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f5f5f7;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mobile-lang-chip.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    /* ==========================================================================
+       3. INTERACTIVE SEARCH OVERLAY
+       ========================================================================== */
+    .search-overlay {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      width: 100%;
+      background: rgba(22, 22, 23, 0.96);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 28px 20px 36px;
+      z-index: 998;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-12px);
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .search-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .search-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .search-input-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .search-input-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 17px;
+    }
+
+    .search-input-box input::placeholder {
+      color: #86868b;
+    }
+
+    .search-results {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .search-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .search-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .search-item img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .search-item-info h4 {
+      font-size: 14px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .search-item-info span {
+      font-size: 12px;
+      color: #86868b;
+    }
+
+    /* ==========================================================================
+       4. RIBBON BANNER & HERO SECTION
+       ========================================================================== */
+    .ribbon-banner {
+      margin-top: var(--nav-height);
+      background: #1d1d1f;
+      color: #f5f5f7;
+      text-align: center;
+      padding: 11px 16px;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ribbon-banner a {
+      color: #2997ff;
+      font-weight: 500;
+      margin-left: 6px;
+    }
+
+    .ribbon-banner a:hover {
+      text-decoration: underline;
+    }
+
+    .hero-section {
+      background: radial-gradient(circle at 50% 25%, #1f2024 0%, #000000 72%);
+      color: #f5f5f7;
+      text-align: center;
+      padding: 76px 20px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f56300;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 6vw, 4.75rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #c8c8ce 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.3vw, 1.65rem);
+      font-weight: 400;
+      color: #a1a1a6;
+      max-width: 680px;
+      margin: 0 auto 14px;
+      line-height: 1.35;
+    }
+
+    .hero-price {
+      font-size: 15px;
+      color: #86868b;
+      margin-bottom: 26px;
+    }
+
+    .cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: var(--radius-pill);
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-blue-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(0, 113, 227, 0.35);
+    }
+
+    .btn-secondary-dark {
+      background: transparent;
+      color: #2997ff;
+      border: 1px solid #2997ff;
+      padding: 11px 25px;
+      border-radius: var(--radius-pill);
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-secondary-dark:hover {
+      background: #2997ff;
+      color: #ffffff;
+    }
+
+    .btn-secondary-light {
+      background: transparent;
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+      padding: 11px 25px;
+      border-radius: var(--radius-pill);
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-secondary-light:hover {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .hero-media {
+      max-width: 1040px;
+      margin: 0 auto;
+      border-radius: 28px 28px 0 0;
+      overflow: hidden;
+      box-shadow: 0 -10px 60px rgba(41, 151, 255, 0.14);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: clamp(290px, 48vw, 540px);
+      object-fit: cover;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-section:hover .hero-media img {
+      transform: scale(1.025);
+    }
+
+    /* ==========================================================================
+       5. PRODUCT SECTIONS (FULL SHOWCASE & BENTO GRID)
+       ========================================================================== */
+    .section-wrapper {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Full-width Featured Product Banner (MacBook Pro) */
+    .featured-banner {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 68px 24px 0;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .featured-banner:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .featured-banner.dark-theme {
+      background: linear-gradient(180deg, #111113 0%, #000000 100%);
+      color: #f5f5f7;
+      border-color: var(--border-dark);
+    }
+
+    .section-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    .dark-theme .section-desc {
+      color: #a1a1a6;
+    }
+
+    .featured-image-wrap {
+      max-width: 920px;
+      margin: 12px auto 0;
+      border-radius: 22px 22px 0 0;
+      overflow: hidden;
+    }
+
+    .featured-image-wrap img {
+      width: 100%;
+      height: clamp(250px, 38vw, 440px);
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .featured-banner:hover .featured-image-wrap img {
+      transform: scale(1.035);
+    }
+
+    /* 2-Column Apple Bento Grid for iPhone, iPad, Watch, AirPods */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .product-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 48px 28px 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-card.card-dark {
+      background: #0b0b0d;
+      color: #f5f5f7;
+      border-color: var(--border-dark);
+    }
+
+    .card-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f56300;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 400px;
+      margin: 0 auto 10px;
+    }
+
+    .card-dark .card-subtitle {
+      color: #a1a1a6;
+    }
+
+    .card-price {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .card-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn-sm-primary {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-sm-primary:hover {
+      background: var(--accent-blue-hover);
+      transform: scale(1.03);
+    }
+
+    .btn-sm-outline {
+      background: transparent;
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+      padding: 8px 19px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .card-dark .btn-sm-outline {
+      color: #2997ff;
+      border-color: #2997ff;
+    }
+
+    .btn-sm-outline:hover {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .card-img-box {
+      width: 100%;
+      height: 290px;
+      border-radius: 18px 18px 0 0;
+      overflow: hidden;
+      margin-top: auto;
+    }
+
+    .card-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-card:hover .card-img-box img {
+      transform: scale(1.05);
+    }
+
+    /* ==========================================================================
+       6. APPLE STORE & SUPPORT EXPERIENCE CARDS
+       ========================================================================== */
+    .experience-section {
+      padding: 48px 0 64px;
+    }
+
+    .exp-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .exp-header h2 {
+      font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .exp-header p {
+      color: var(--text-secondary);
+      font-size: 17px;
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .exp-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .exp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .exp-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(0, 113, 227, 0.1);
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .exp-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .exp-card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .exp-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .exp-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       7. MODALS (REGISTRATION/LOGIN, SHOPPING BAG, PRODUCT SPECS)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: var(--bg-white);
+      color: var(--text-primary);
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      transform: scale(0.94) translateY(14px);
+      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e8e8ed;
+      border: none;
+      color: #1d1d1f;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      background: #d2d2d7;
+      transform: rotate(90deg);
+    }
+
+    .modal-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: #1d1d1f;
+    }
+
+    .modal-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .modal-subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1d1d1f;
+      margin-bottom: 5px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d2d2d7;
+      border-radius: 12px;
+      font-size: 15px;
+      color: #1d1d1f;
+      background: #fbfbfd;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .form-input:focus {
+      background: #ffffff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
+    }
+
+    .form-input.invalid {
+      border-color: var(--accent-red);
+      box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.12);
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+    }
+
+    .toggle-pass-btn:hover {
+      color: #1d1d1f;
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--accent-red);
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 14px 0 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      background: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .form-submit-btn:hover {
+      background: var(--accent-blue-hover);
+    }
+
+    .auth-switch {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .auth-switch button {
+      background: none;
+      border: none;
+      color: var(--accent-blue);
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    .auth-switch button:hover {
+      text-decoration: underline;
+    }
+
+    /* Shopping Bag Drawer */
+    .bag-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .bag-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      background: var(--bg-white);
+      z-index: 2001;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .bag-drawer.open {
+      transform: translateX(0);
+    }
+
+    .bag-header {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bag-header h3 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .bag-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .bag-empty {
+      text-align: center;
+      padding: 60px 16px;
+      color: var(--text-secondary);
+    }
+
+    .bag-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .bag-item img {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #f5f5f7;
+    }
+
+    .bag-item-details {
+      flex: 1;
+    }
+
+    .bag-item-details h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .bag-item-details p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid #d2d2d7;
+      background: #f5f5f7;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background: #e5e5ea;
+    }
+
+    .bag-footer {
+      padding: 20px 24px 28px;
+      border-top: 1px solid var(--border-light);
+      background: #fbfbfd;
+    }
+
+    .bag-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    /* Product Spec Modal */
+    .spec-modal-card {
+      max-width: 620px;
+    }
+
+    .spec-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 16px 0 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .spec-list li {
+      background: #f5f5f7;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .spec-list li strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(29, 29, 31, 0.94);
+      backdrop-filter: blur(16px);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: toastIn 0.32s forwards;
+    }
+
+    .toast.success .toast-dot {
+      background: var(--accent-green);
+    }
+
+    .toast.error .toast-dot {
+      background: var(--accent-red);
+    }
+
+    .toast-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    @keyframes toastIn {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* ==========================================================================
+       8. SCROLL REVEAL ANIMATIONS
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       9. PROFESSIONAL FOOTER
+       ========================================================================== */
+    .footer {
+      background: #f5f5f7;
+      border-top: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      padding: 48px 20px 32px;
+      font-size: 12.5px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .footer-note {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(4, 1fr);
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    .footer-brand p {
+      margin-top: 12px;
+      line-height: 1.6;
+      max-width: 240px;
+    }
+
+    .footer-col h4 {
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-col a {
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-col a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-legal {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-legal a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .footer-lang-select {
+      background: #ffffff;
+      border: 1px solid #d2d2d7;
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE BREAKPOINTS (320px–480px, 481px–1024px, 1025px–1440px, 1441px+)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .nav-links,
+      .desktop-only-lang,
+      #desktopAuthArea {
+        display: none !important;
+      }
+
+      .hamburger-btn {
+        display: flex;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-section {
+        padding-top: 52px;
+      }
+
+      .featured-banner {
+        padding: 46px 18px 0;
+      }
+
+      .product-card {
+        padding: 36px 20px 0;
+      }
+
+      .card-img-box {
+        height: 230px;
+      }
+
+      .exp-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-list {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-card {
+        padding: 26px 20px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .toast-container {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+
+    @media (min-width: 1441px) {
+      .nav-container,
+      .section-wrapper {
+        max-width: 1400px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       NAVBAR (STICKY GLASSMORPHIC)
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <!-- Apple Logo -->
+      <a href="#top" class="nav-logo" aria-label="Apple Home">
+        <svg width="17" height="20" viewBox="0 0 17 20" fill="currentColor" aria-hidden="true">
+          <path d="M13.54 10.58c-.02-2.16 1.76-3.2 1.84-3.25-1-1.47-2.56-1.67-3.11-1.69-1.32-.14-2.59.78-3.26.78-.68 0-1.72-.76-2.83-.74-1.45.02-2.79.85-3.54 2.15-1.51 2.62-.38 6.5 1.08 8.62.72 1.04 1.57 2.2 2.69 2.16 1.08-.04 1.49-.7 2.8-.7 1.3 0 1.67.7 2.81.68 1.16-.02 1.9-1.05 2.61-2.1.82-1.2 1.16-2.37 1.18-2.43-.03-.01-2.25-.86-2.27-3.48zM11.4 4.24c.6-.73 1-1.74.89-2.74-.86.04-1.91.57-2.53 1.3-.55.64-1.04 1.67-.91 2.65.96.07 1.95-.48 2.55-1.21z"/>
+        </svg>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="#store" data-i18n="nav_store">Do'kon</a></li>
+        <li><a href="#mac" data-i18n="nav_mac">Mac</a></li>
+        <li><a href="#ipad" data-i18n="nav_ipad">iPad</a></li>
+        <li><a href="#iphone" data-i18n="nav_iphone">iPhone</a></li>
+        <li><a href="#watch" data-i18n="nav_watch">Watch</a></li>
+        <li><a href="#airpods" data-i18n="nav_airpods">AirPods</a></li>
+        <li><a href="#support" data-i18n="nav_support">Yordam</a></li>
+      </ul>
+
+      <!-- Right Action Controls -->
+      <div class="nav-actions">
+        <!-- Search Trigger -->
+        <button class="nav-icon-btn" id="searchToggleBtn" aria-label="Search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Shopping Bag Trigger -->
+        <button class="nav-icon-btn" id="bagToggleBtn" aria-label="Shopping Bag">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-badge" id="bagBadge">0</span>
+        </button>
+
+        <!-- Desktop Language Selector -->
+        <div class="lang-wrapper desktop-only-lang">
+          <button class="lang-btn" id="langDropdownBtn" aria-haspopup="true" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="currentLangLabel">UZB</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="lang-dropdown" id="langDropdownMenu" role="menu">
+            <button class="lang-option active" data-lang="uz">
+              <span>UZB – O'zbek tili</span>
+              <span>✓</span>
+            </button>
+            <button class="lang-option" data-lang="ru">
+              <span>RUS – Русский язык</span>
+              <span></span>
+            </button>
+            <button class="lang-option" data-lang="en">
+              <span>ENG – English</span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Desktop Auth Area -->
+        <div id="desktopAuthArea">
+          <button class="nav-auth-btn" id="openRegisterBtn" data-i18n="nav_register">Ro'yxatdan o'tish</button>
+          <div class="user-pill" id="desktopUserPill">
+            <div class="user-avatar" id="userAvatarInitial">U</div>
+            <span id="userDisplayName">Foydalanuvchi</span>
+            <button class="logout-mini-btn" id="logoutBtn" data-i18n="nav_logout">Chiqish</button>
+          </div>
+        </div>
+
+        <!-- Mobile Hamburger Menu -->
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Animated Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="#store" class="mobile-link" data-i18n="nav_store">Do'kon</a></li>
+      <li><a href="#mac" class="mobile-link" data-i18n="nav_mac">Mac</a></li>
+      <li><a href="#ipad" class="mobile-link" data-i18n="nav_ipad">iPad</a></li>
+      <li><a href="#iphone" class="mobile-link" data-i18n="nav_iphone">iPhone</a></li>
+      <li><a href="#watch" class="mobile-link" data-i18n="nav_watch">Watch</a></li>
+      <li><a href="#airpods" class="mobile-link" data-i18n="nav_airpods">AirPods</a></li>
+      <li><a href="#support" class="mobile-link" data-i18n="nav_support">Yordam</a></li>
+    </ul>
+
+    <div class="mobile-drawer-footer">
+      <button class="btn-primary" style="width: 100%;" id="mobileRegisterBtn" data-i18n="nav_register">Ro'yxatdan o'tish</button>
+      <div class="mobile-lang-row">
+        <button class="mobile-lang-chip active" data-lang="uz">UZB – O'zbek</button>
+        <button class="mobile-lang-chip" data-lang="ru">RUS – Русский</button>
+        <button class="mobile-lang-chip" data-lang="en">ENG – English</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Interactive Search Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-inner">
+      <div class="search-input-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86868b" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Apple mahsulotlarini qidiring..." autocomplete="off" />
+        <button class="nav-icon-btn" id="closeSearchBtn" aria-label="Close Search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PROMO RIBBON & HERO SECTION
+       ======================================================================== -->
+  <div id="top" class="ribbon-banner">
+    <span data-i18n="ribbon_text">Yangi Apple qurilmalarini 0% muddatli to'lov va bepul yetkazib berish bilan xarid qiling.</span>
+    <a href="#store" data-i18n="ribbon_cta">Batafsil ›</a>
+  </div>
+
+  <main>
+    <!-- HERO SECTION: iPhone 16 Pro -->
+    <section class="hero-section" id="iphone">
+      <div class="reveal">
+        <span class="hero-badge" data-i18n="hero_badge">YANGI AVLOD TITANIUM</span>
+        <h1 class="hero-title">iPhone 16 Pro</h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">Apple Intelligence uchun yaratilgan. A18 Pro chipi va 4K 120 kadr/s Dolby Vision kamerasi bilan cheksiz imkoniyatlar.</p>
+        <p class="hero-price" data-i18n="hero_price">$999 dan boshlab yoki oyiga $41.62 dan</p>
+
+        <div class="cta-group">
+          <button class="btn-primary" onclick="openProductSpec('iphone16pro')" data-i18n="btn_learn_more">Batafsil</button>
+          <button class="btn-secondary-dark" onclick="addToBag('iphone16pro')" data-i18n="btn_buy_now">Sotib olish</button>
+        </div>
+      </div>
+
+      <div class="hero-media reveal">
+        <img
+          src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1600&q=85"
+          alt="iPhone 16 Pro Titanium"
+          onerror="this.src='https://placehold.co/1400x700/111113/ffffff?text=iPhone+16+Pro'"
+        />
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PRODUCT SHOWCASE SECTIONS
+         ====================================================================== -->
+    <div class="section-wrapper" id="store">
+
+      <!-- FEATURED SECTION 1: MacBook Pro M4 -->
+      <section class="featured-banner reveal" id="mac">
+        <span class="section-eyebrow" data-i18n="mac_eyebrow">M4 PRO VA M4 MAX</span>
+        <h2 class="section-title">MacBook Pro</h2>
+        <p class="section-desc" data-i18n="mac_desc">Aql bovar qilmas tezlik. 24 soatgacha batareya quvvati va Liquid Retina XDR displeyi bilan professional darajadagi kuch.</p>
+        <div class="cta-group">
+          <button class="btn-primary" onclick="openProductSpec('macbookpro')" data-i18n="btn_learn_more">Batafsil</button>
+          <button class="btn-secondary-light" onclick="addToBag('macbookpro')" data-i18n="btn_buy_now">Sotib olish</button>
+        </div>
+        <div class="featured-image-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1500&q=85"
+            alt="MacBook Pro M4"
+            onerror="this.src='https://placehold.co/1200x600/f5f5f7/1d1d1f?text=MacBook+Pro+M4'"
+          />
+        </div>
+      </section>
+
+      <!-- BENTO GRID: iPad Pro & iPhone 16 -->
+      <div class="product-grid">
+        <!-- iPad Pro -->
+        <article class="product-card card-dark reveal" id="ipad">
+          <div>
+            <span class="card-tag" data-i18n="ipad_tag">ULTRA YUPQA. M4 CHIPI.</span>
+            <h3 class="card-title">iPad Pro</h3>
+            <p class="card-subtitle" data-i18n="ipad_desc">Tandem OLED displeyi va Apple Pencil Pro qo'llab-quvvatlovi bilan ijodkorlikning yangi cho'qqisi.</p>
+            <p class="card-price" data-i18n="ipad_price">$999 dan boshlab</p>
+            <div class="card-cta">
+              <button class="btn-sm-primary" onclick="openProductSpec('ipadpro')" data-i18n="btn_learn_more">Batafsil</button>
+              <button class="btn-sm-outline" onclick="addToBag('ipadpro')" data-i18n="btn_buy_now">Sotib olish</button>
+            </div>
+          </div>
+          <div class="card-img-box">
+            <img
+              src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1000&q=85"
+              alt="iPad Pro M4"
+              onerror="this.src='https://placehold.co/800x500/0b0b0d/ffffff?text=iPad+Pro'"
+            />
+          </div>
+        </article>
+
+        <!-- iPhone 16 -->
+        <article class="product-card reveal">
+          <div>
+            <span class="card-tag" data-i18n="iphone16_tag">KAMERA BOSHQARUVI</span>
+            <h3 class="card-title">iPhone 16</h3>
+            <p class="card-subtitle" data-i18n="iphone16_desc">Yorqin ranglar, A18 chipi, Action tugmasi va kun bo'yi yetadigan quvvat.</p>
+            <p class="card-price" data-i18n="iphone16_price">$799 dan boshlab</p>
+            <div class="card-cta">
+              <button class="btn-sm-primary" onclick="openProductSpec('iphone16')" data-i18n="btn_learn_more">Batafsil</button>
+              <button class="btn-sm-outline" onclick="addToBag('iphone16')" data-i18n="btn_buy_now">Sotib olish</button>
+            </div>
+          </div>
+          <div class="card-img-box">
+            <img
+              src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1000&q=85"
+              alt="iPhone 16"
+              onerror="this.src='https://placehold.co/800x500/f5f5f7/1d1d1f?text=iPhone+16'"
+            />
+          </div>
+        </article>
+      </div>
+
+      <!-- BENTO GRID: Apple Watch & AirPods -->
+      <div class="product-grid">
+        <!-- Apple Watch Series 10 -->
+        <article class="product-card reveal" id="watch">
+          <div>
+            <span class="card-tag" data-i18n="watch_tag">SERIES 10</span>
+            <h3 class="card-title">Apple Watch</h3>
+            <p class="card-subtitle" data-i18n="watch_desc">Eng katta displey va eng yupqa korpus. Sog'liq va sport ko'rsatkichlarini aniq kuzatish.</p>
+            <p class="card-price" data-i18n="watch_price">$399 dan boshlab</p>
+            <div class="card-cta">
+              <button class="btn-sm-primary" onclick="openProductSpec('watch10')" data-i18n="btn_learn_more">Batafsil</button>
+              <button class="btn-sm-outline" onclick="addToBag('watch10')" data-i18n="btn_buy_now">Sotib olish</button>
+            </div>
+          </div>
+          <div class="card-img-box">
+            <img
+              src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1000&q=85"
+              alt="Apple Watch Series 10"
+              onerror="this.src='https://placehold.co/800x500/f5f5f7/1d1d1f?text=Apple+Watch'"
+            />
+          </div>
+        </article>
+
+        <!-- AirPods Pro 2 / Max -->
+        <article class="product-card card-dark reveal" id="airpods">
+          <div>
+            <span class="card-tag" data-i18n="airpods_tag">ADAPTIVE AUDIO</span>
+            <h3 class="card-title">AirPods Pro 2</h3>
+            <p class="card-subtitle" data-i18n="airpods_desc">2 barobar kuchli faol shovqinni bostirish va fazoviy ovoz texnologiyasi.</p>
+            <p class="card-price" data-i18n="airpods_price">$249</p>
+            <div class="card-cta">
+              <button class="btn-sm-primary" onclick="openProductSpec('airpodspro')" data-i18n="btn_learn_more">Batafsil</button>
+              <button class="btn-sm-outline" onclick="addToBag('airpodspro')" data-i18n="btn_buy_now">Sotib olish</button>
+            </div>
+          </div>
+          <div class="card-img-box">
+            <img
+              src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1000&q=85"
+              alt="AirPods Pro 2"
+              onerror="this.src='https://placehold.co/800x500/0b0b0d/ffffff?text=AirPods+Pro'"
+            />
+          </div>
+        </article>
+      </div>
+
+      <!-- ====================================================================
+           SUPPORT & STORE HIGHLIGHTS
+           ==================================================================== -->
+      <section class="experience-section reveal" id="support">
+        <div class="exp-header">
+          <h2 data-i18n="support_heading">Apple Store va Rasmiy Yordam</h2>
+          <p data-i18n="support_subheading">Har bir bosqichda siz bilanmiz — tanlovdan tortib texnik xizmatgacha.</p>
+        </div>
+
+        <div class="exp-grid">
+          <div class="exp-card">
+            <div class="exp-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+            </div>
+            <h3 data-i18n="exp1_title">Tezkor va Bepul Yetkazib Berish</h3>
+            <p data-i18n="exp1_desc">Barcha buyurtmalar O'zbekiston va MDH bo'ylab sug'urtalangan holda eshigingizgacha bepul yetkaziladi.</p>
+            <button class="exp-link" onclick="openBagDrawer()" data-i18n="exp1_cta">Savatni ko'rish ›</button>
+          </div>
+
+          <div class="exp-card">
+            <div class="exp-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="exp2_title">AppleCare+ Rasmiy Kafolat</h3>
+            <p data-i18n="exp2_desc">2 yillik xalqaro rasmiy kafolat, 24/7 mutaxassislar maslahati va original ehtiyot qismlar.</p>
+            <button class="exp-link" onclick="openAuthModal('register')" data-i18n="exp2_cta">Apple ID yaratish ›</button>
+          </div>
+
+          <div class="exp-card">
+            <div class="exp-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="exp3_title">Apple Trade In Dasturi</h3>
+            <p data-i18n="exp3_desc">Eski qurilmangizni topshiring va yangi iPhone yoki MacBook xaridi uchun katta chegirmaga ega bo'ling.</p>
+            <button class="exp-link" onclick="openProductSpec('iphone16pro')" data-i18n="exp3_cta">Narxni hisoblash ›</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-note" data-i18n="footer_note">
+        1. Narxlar AQSH dollarida ko'rsatilgan. Apple Intelligence funksiyalari iOS 18, iPadOS 18 va macOS Sequoia tizimlarida mavjud. Batareya ishlash vaqti foydalanish sharoitiga qarab farq qilishi mumkin.
+      </p>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" aria-label="Apple Footer Logo" style="color: #1d1d1f; display: inline-block;">
+            <svg width="18" height="22" viewBox="0 0 17 20" fill="currentColor">
+              <path d="M13.54 10.58c-.02-2.16 1.76-3.2 1.84-3.25-1-1.47-2.56-1.67-3.11-1.69-1.32-.14-2.59.78-3.26.78-.68 0-1.72-.76-2.83-.74-1.45.02-2.79.85-3.54 2.15-1.51 2.62-.38 6.5 1.08 8.62.72 1.04 1.57 2.2 2.69 2.16 1.08-.04 1.49-.7 2.8-.7 1.3 0 1.67.7 2.81.68 1.16-.02 1.9-1.05 2.61-2.1.82-1.2 1.16-2.37 1.18-2.43-.03-.01-2.25-.86-2.27-3.48zM11.4 4.24c.6-.73 1-1.74.89-2.74-.86.04-1.91.57-2.53 1.3-.55.64-1.04 1.67-.91 2.65.96.07 1.95-.48 2.55-1.21z"/>
+            </svg>
+          </a>
+          <p data-i18n="footer_tagline">Kelajak texnologiyalari. Minimalistik dizayn va mukammal ekotizim.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_products">Mahsulotlar</h4>
+          <ul>
+            <li><a href="#mac">MacBook Pro</a></li>
+            <li><a href="#ipad">iPad Pro</a></li>
+            <li><a href="#iphone">iPhone 16 Pro</a></li>
+            <li><a href="#watch">Apple Watch</a></li>
+            <li><a href="#airpods">AirPods Pro</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_quick">Tezkor havolalar</h4>
+          <ul>
+            <li><a href="#store" data-i18n="nav_store">Do'kon</a></li>
+            <li><a href="#support" data-i18n="nav_support">Yordam</a></li>
+            <li><a href="javascript:void(0)" onclick="openAuthModal('register')" data-i18n="nav_register">Ro'yxatdan o'tish</a></li>
+            <li><a href="javascript:void(0)" onclick="openBagDrawer()" data-i18n="bag_title">Xarid savatchasi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_support">Xizmatlar va Yordam</h4>
+          <ul>
+            <li><a href="#support">AppleCare+</a></li>
+            <li><a href="#support">Apple Trade In</a></li>
+            <li><a href="#support" data-i18n="footer_delivery">Yetkazib berish</a></li>
+            <li><a href="#support" data-i18n="footer_warranty">Kafolat shartlari</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_legal">Huquqiy ma'lumot</h4>
+          <ul>
+            <li><a href="javascript:void(0)" onclick="showToast(translations[currentLang].toast_privacy, 'info')" data-i18n="footer_privacy">Maxfiylik siyosati</a></li>
+            <li><a href="javascript:void(0)" onclick="showToast(translations[currentLang].toast_terms, 'info')" data-i18n="footer_terms">Foydalanish shartlari</a></li>
+            <li><a href="javascript:void(0)" onclick="showToast(translations[currentLang].toast_cookies, 'info')" data-i18n="footer_cookies">Cookie fayllar</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copyright">Copyright © 2026 Apple Inc. Barcha huquqlar himoyalangan.</span>
+
+        <div class="footer-legal">
+          <a href="javascript:void(0)" onclick="showToast(translations[currentLang].toast_privacy, 'info')" data-i18n="footer_privacy">Maxfiylik siyosati</a>
+          <span>|</span>
+          <a href="javascript:void(0)" onclick="showToast(translations[currentLang].toast_terms, 'info')" data-i18n="footer_terms">Foydalanish shartlari</a>
+        </div>
+
+        <!-- Synchronized Footer Language Selector -->
+        <select class="footer-lang-select" id="footerLangSelect" aria-label="Language Selector">
+          <option value="uz">UZB – O'zbek tili</option>
+          <option value="ru">RUS – Русский язык</option>
+          <option value="en">ENG – English</option>
+        </select>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       REGISTRATION & LOGIN MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAuthModalBtn" aria-label="Close">✕</button>
+
+      <div class="modal-logo">
+        <svg width="26" height="31" viewBox="0 0 17 20" fill="currentColor">
+          <path d="M13.54 10.58c-.02-2.16 1.76-3.2 1.84-3.25-1-1.47-2.56-1.67-3.11-1.69-1.32-.14-2.59.78-3.26.78-.68 0-1.72-.76-2.83-.74-1.45.02-2.79.85-3.54 2.15-1.51 2.62-.38 6.5 1.08 8.62.72 1.04 1.57 2.2 2.69 2.16 1.08-.04 1.49-.7 2.8-.7 1.3 0 1.67.7 2.81.68 1.16-.02 1.9-1.05 2.61-2.1.82-1.2 1.16-2.37 1.18-2.43-.03-.01-2.25-.86-2.27-3.48zM11.4 4.24c.6-.73 1-1.74.89-2.74-.86.04-1.91.57-2.53 1.3-.55.64-1.04 1.67-.91 2.65.96.07 1.95-.48 2.55-1.21z"/>
+        </svg>
+      </div>
+
+      <h2 class="modal-title" id="authModalTitle" data-i18n="reg_title">Apple ID yaratish</h2>
+      <p class="modal-subtitle" id="authModalSubtitle" data-i18n="reg_subtitle">Barcha Apple xizmatlaridan foydalanish uchun bitta hisob yetarli.</p>
+
+      <!-- Registration Form -->
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="regFullName" data-i18n="field_fullname">To'liq ism-sharifingiz</label>
+          <input type="text" id="regFullName" class="form-input" data-i18n-placeholder="ph_fullname" placeholder="Masalan: Sardor Karimov" />
+          <div class="field-error" id="errFullName"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regEmail" data-i18n="field_email">Elektron pochta</label>
+          <input type="email" id="regEmail" class="form-input" placeholder="name@example.com" />
+          <div class="field-error" id="errEmail"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regPhone" data-i18n="field_phone">Telefon raqami</label>
+          <input type="tel" id="regPhone" class="form-input" placeholder="+998 90 123 45 67" />
+          <div class="field-error" id="errPhone"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regPassword" data-i18n="field_password">Parol</label>
+          <div class="input-wrap">
+            <input type="password" id="regPassword" class="form-input" data-i18n-placeholder="ph_password" placeholder="Kamida 8 ta belgi" />
+            <button type="button" class="toggle-pass-btn" data-target="regPassword" aria-label="Toggle Password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <div class="field-error" id="errPassword"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regConfirmPassword" data-i18n="field_confirm_password">Parolni tasdiqlang</label>
+          <div class="input-wrap">
+            <input type="password" id="regConfirmPassword" class="form-input" data-i18n-placeholder="ph_confirm_password" placeholder="Parolni qayta kiriting" />
+            <button type="button" class="toggle-pass-btn" data-target="regConfirmPassword" aria-label="Toggle Confirm Password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <div class="field-error" id="errConfirmPassword"></div>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="regTerms" />
+          <label for="regTerms" data-i18n="field_terms">Men Apple foydalanish shartlari va Maxfiylik siyosatiga roziman.</label>
+        </div>
+        <div class="field-error" id="errTerms"></div>
+
+        <button type="submit" class="form-submit-btn" data-i18n="btn_register_submit">Ro'yxatdan o'tish</button>
+
+        <div class="auth-switch">
+          <span data-i18n="have_account">Hisobingiz bormi?</span>
+          <button type="button" id="switchToLoginBtn" data-i18n="btn_login_link">Kirish</button>
+        </div>
+      </form>
+
+      <!-- Login Form (Hidden by default) -->
+      <form id="loginForm" style="display: none;" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginEmail" data-i18n="field_email">Elektron pochta</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="name@example.com" />
+          <div class="field-error" id="errLoginEmail"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword" data-i18n="field_password">Parol</label>
+          <div class="input-wrap">
+            <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" />
+            <button type="button" class="toggle-pass-btn" data-target="loginPassword" aria-label="Toggle Login Password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <div class="field-error" id="errLoginPassword"></div>
+        </div>
+
+        <button type="submit" class="form-submit-btn" data-i18n="btn_login_submit">Apple ID bilan kirish</button>
+
+        <div class="auth-switch">
+          <span data-i18n="no_account">Apple ID hisobingiz yo'qmi?</span>
+          <button type="button" id="switchToRegisterBtn" data-i18n="btn_register_link">Ro'yxatdan o'tish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PRODUCT DETAIL ("LEARN MORE") MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="specModal" role="dialog" aria-modal="true">
+    <div class="modal-card spec-modal-card">
+      <button class="modal-close" id="closeSpecModalBtn" aria-label="Close">✕</button>
+      <img id="specModalImg" class="spec-img" src="" alt="Product Preview" />
+      <span class="section-eyebrow" id="specModalTag">APPLE</span>
+      <h2 class="modal-title" style="text-align: left;" id="specModalTitle">Product Name</h2>
+      <p style="color: var(--text-secondary); font-size: 15px; margin-top: 6px;" id="specModalDesc"></p>
+
+      <ul class="spec-list" id="specModalList"></ul>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+        <strong style="font-size: 20px;" id="specModalPrice">$999</strong>
+        <button class="btn-primary" id="specModalBuyBtn" data-i18n="btn_buy_now">Sotib olish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SHOPPING BAG DRAWER
+       ======================================================================== -->
+  <div class="bag-drawer-backdrop" id="bagBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag">
+    <div class="bag-header">
+      <h3 data-i18n="bag_title">Xarid savatchasi</h3>
+      <button class="modal-close" style="position: static;" id="closeBagBtn" aria-label="Close Bag">✕</button>
+    </div>
+
+    <div class="bag-items" id="bagItemsContainer"></div>
+
+    <div class="bag-footer" id="bagFooter" style="display: none;">
+      <div class="bag-total-row">
+        <span data-i18n="bag_total">Jami:</span>
+        <span id="bagTotalPrice">$0</span>
+      </div>
+      <button class="form-submit-btn" id="checkoutBtn" data-i18n="bag_checkout">Buyurtmani rasmiylashtirish</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: MULTI-LANGUAGE, CART, SEARCH, AUTH & ANIMATIONS
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. PRODUCT CATALOG DATA
+       ------------------------------------------------------------------------ */
+    const productsData = {
+      iphone16pro: {
+        id: "iphone16pro",
+        name: "iPhone 16 Pro",
+        category: "iPhone",
+        price: 999,
+        img: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1000&q=85",
+        desc: {
+          uz: "Titan korpus, A18 Pro protsessori, Kamera boshqaruvi tugmasi va 4K 120 kadr/s Dolby Vision video suratga olish.",
+          ru: "Титановый корпус, чип A18 Pro, кнопка управления камерой и съёмка видео 4K 120 кадров/с в Dolby Vision.",
+          en: "Grade 5 titanium design, A18 Pro chip, Camera Control button, and 4K 120 fps Dolby Vision video recording."
+        },
+        specs: {
+          uz: [
+            { label: "Chip", val: "Apple A18 Pro (3nm)" },
+            { label: "Displey", val: "6.3\" Super Retina XDR" },
+            { label: "Kamera", val: "48MP Fusion + 5x Telephoto" },
+            { label: "Batareya", val: "27 soatgacha video" }
+          ],
+          ru: [
+            { label: "Чип", val: "Apple A18 Pro (3нм)" },
+            { label: "Дисплей", val: "6.3\" Super Retina XDR" },
+            { label: "Камера", val: "48МП Fusion + 5x Телефото" },
+            { label: "Батарея", val: "До 27 часов видео" }
+          ],
+          en: [
+            { label: "Chip", val: "Apple A18 Pro (3nm)" },
+            { label: "Display", val: "6.3\" Super Retina XDR" },
+            { label: "Camera", val: "48MP Fusion + 5x Telephoto" },
+            { label: "Battery", val: "Up to 27 hrs video playback" }
+          ]
+        }
+      },
+      macbookpro: {
+        id: "macbookpro",
+        name: "MacBook Pro 14\" M4",
+        category: "Mac",
+        price: 1599,
+        img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=85",
+        desc: {
+          uz: "M4 chipi bilan eng murakkab loyihalarni soniyalar ichida bajaring. Liquid Retina XDR displey va 24 soatlik avtonom ishlash.",
+          ru: "Выполняйте сложнейшие задачи за секунды с чипом M4. Дисплей Liquid Retina XDR и до 24 часов работы без подзарядки.",
+          en: "Blaze through pro workflows with the M4 chip. Features a stunning Liquid Retina XDR display and up to 24-hour battery life."
+        },
+        specs: {
+          uz: [
+            { label: "Protsessor", val: "Apple M4 10-yadroli CPU" },
+            { label: "Xotira", val: "16GB Unified RAM / 512GB SSD" },
+            { label: "Displey", val: "14.2\" Liquid Retina XDR" },
+            { label: "Portlar", val: "3x Thunderbolt 4, HDMI, SDXC" }
+          ],
+          ru: [
+            { label: "Процессор", val: "Apple M4 10-ядерный CPU" },
+            { label: "Память", val: "16ГБ Unified RAM / 512ГБ SSD" },
+            { label: "Дисплей", val: "14.2\" Liquid Retina XDR" },
+            { label: "Порты", val: "3x Thunderbolt 4, HDMI, SDXC" }
+          ],
+          en: [
+            { label: "Processor", val: "Apple M4 10-core CPU" },
+            { label: "Memory", val: "16GB Unified RAM / 512GB SSD" },
+            { label: "Display", val: "14.2\" Liquid Retina XDR" },
+            { label: "Ports", val: "3x Thunderbolt 4, HDMI, SDXC" }
+          ]
+        }
+      },
+      ipadpro: {
+        id: "ipadpro",
+        name: "iPad Pro M4",
+        category: "iPad",
+        price: 999,
+        img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1000&q=85",
+        desc: {
+          uz: "Apple tarixidagi eng yupqa qurilma (5.1 mm). Ultra Retina XDR Tandem OLED displey va M4 protsessor kuchi.",
+          ru: "Самое тонкое устройство в истории Apple (5.1 мм). Дисплей Ultra Retina XDR Tandem OLED и мощь чипа M4.",
+          en: "The thinnest Apple product ever at 5.1 mm. Powered by M4 with a groundbreaking Ultra Retina XDR Tandem OLED display."
+        },
+        specs: {
+          uz: [
+            { label: "Chip", val: "Apple M4" },
+            { label: "Displey", val: "Ultra Retina XDR OLED" },
+            { label: "Qalinligi", val: "5.1 mm (13-dyuym)" },
+            { label: "Aksessuar", val: "Apple Pencil Pro mosligi" }
+          ],
+          ru: [
+            { label: "Чип", val: "Apple M4" },
+            { label: "Дисплей", val: "Ultra Retina XDR OLED" },
+            { label: "Толщина", val: "5.1 мм (13 дюймов)" },
+            { label: "Аксессуары", val: "Поддержка Apple Pencil Pro" }
+          ],
+          en: [
+            { label: "Chip", val: "Apple M4" },
+            { label: "Display", val: "Ultra Retina XDR OLED" },
+            { label: "Thickness", val: "5.1 mm (13-inch)" },
+            { label: "Accessory", val: "Supports Apple Pencil Pro" }
+          ]
+        }
+      },
+      iphone16: {
+        id: "iphone16",
+        name: "iPhone 16",
+        category: "iPhone",
+        price: 799,
+        img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1000&q=85",
+        desc: {
+          uz: "Yangi A18 chipi, Kamera boshqaruvi tugmasi, 48MP Fusion kamera va rang-barang aerokosmik alyuminiy korpus.",
+          ru: "Новый чип A18, кнопка управления камерой, камера 48МП Fusion и корпус из аэрокосмического алюминия.",
+          en: "Powered by the A18 chip, featuring Camera Control, a 48MP Fusion camera, and vibrant aerospace-grade aluminum."
+        },
+        specs: {
+          uz: [
+            { label: "Chip", val: "Apple A18" },
+            { label: "Displey", val: "6.1\" Super Retina XDR" },
+            { label: "Kamera", val: "48MP Fusion + 12MP Ultra Wide" },
+            { label: "Himoya", val: "Ceramic Shield (2x mustahkam)" }
+          ],
+          ru: [
+            { label: "Чип", val: "Apple A18" },
+            { label: "Дисплей", val: "6.1\" Super Retina XDR" },
+            { label: "Камера", val: "48МП Fusion + 12МП Сверхширик" },
+            { label: "Защита", val: "Ceramic Shield (в 2 раза прочнее)" }
+          ],
+          en: [
+            { label: "Chip", val: "Apple A18" },
+            { label: "Display", val: "6.1\" Super Retina XDR" },
+            { label: "Camera", val: "48MP Fusion + 12MP Ultra Wide" },
+            { label: "Protection", val: "Latest-gen Ceramic Shield" }
+          ]
+        }
+      },
+      watch10: {
+        id: "watch10",
+        name: "Apple Watch Series 10",
+        category: "Watch",
+        price: 399,
+        img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1000&q=85",
+        desc: {
+          uz: "Keng burchakli OLED displey, S10 SiP chipi, suv harorati sensori va 30 daqiqada 80% tezkor quvvatlanish.",
+          ru: "Широкоугольный OLED-дисплей, чип S10 SiP, датчик температуры воды и быстрая зарядка до 80% за 30 минут.",
+          en: "Wide-angle OLED display, S10 SiP chip, water temperature sensor, and fast charging up to 80% in 30 minutes."
+        },
+        specs: {
+          uz: [
+            { label: "Chip", val: "S10 SiP (2-yadroli)" },
+            { label: "Displey", val: "Wide-Angle Always-On OLED" },
+            { label: "Suv himoyasi", val: "50 metrgacha suzish uchun" },
+            { label: "Quvvatlash", val: "30 daqiqada 0–80%" }
+          ],
+          ru: [
+            { label: "Чип", val: "S10 SiP (2-ядерный)" },
+            { label: "Дисплей", val: "Wide-Angle Always-On OLED" },
+            { label: "Влагозащита", val: "До 50 метров для плавания" },
+            { label: "Зарядка", val: "0–80% за 30 минут" }
+          ],
+          en: [
+            { label: "Chip", val: "S10 SiP (Dual-core)" },
+            { label: "Display", val: "Wide-Angle Always-On OLED" },
+            { label: "Water Resist", val: "Swimproof up to 50m" },
+            { label: "Fast Charge", val: "0–80% in 30 minutes" }
+          ]
+        }
+      },
+      airpodspro: {
+        id: "airpodspro",
+        name: "AirPods Pro 2",
+        category: "AirPods",
+        price: 249,
+        img: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1000&q=85",
+        desc: {
+          uz: "H2 chipi, Adaptive Audio, Shovqinni faol bostirish (ANC) va USB-C MagSafe quvvatlash g'ilofi bilan.",
+          ru: "Чип H2, адаптивное аудио, активное шумоподавление (ANC) и зарядный футляр MagSafe с разъёмом USB-C.",
+          en: "Powered by the H2 chip with Adaptive Audio, Active Noise Cancellation, and a USB-C MagSafe Charging Case."
+        },
+        specs: {
+          uz: [
+            { label: "Audio Chip", val: "Apple H2 quloqchin chipi" },
+            { label: "Rejimlar", val: "ANC, Transparency, Adaptive" },
+            { label: "Batareya", val: "30 soatgacha g'ilof bilan" },
+            { label: "Himoya", val: "IP54 chang va suvga chidamli" }
+          ],
+          ru: [
+            { label: "Аудио чип", val: "Чип Apple H2" },
+            { label: "Режимы", val: "ANC, Прозрачность, Адаптивный" },
+            { label: "Батарея", val: "До 30 часов с футляром" },
+            { label: "Защита", val: "IP54 от пыли и влаги" }
+          ],
+          en: [
+            { label: "Audio Chip", val: "Apple H2 headphone chip" },
+            { label: "Modes", val: "ANC, Transparency, Adaptive" },
+            { label: "Battery", val: "Up to 30 hrs with case" },
+            { label: "Durability", val: "IP54 dust, sweat & water resistant" }
+          ]
+        }
+      }
+    };
+
+    /* ------------------------------------------------------------------------
+       2. THREE-LANGUAGE TRANSLATIONS (UZB - DEFAULT, RUS, ENG)
+       ------------------------------------------------------------------------ */
+    const translations = {
+      uz: {
+        nav_store: "Do'kon",
+        nav_mac: "Mac",
+        nav_ipad: "iPad",
+        nav_iphone: "iPhone",
+        nav_watch: "Watch",
+        nav_airpods: "AirPods",
+        nav_support: "Yordam",
+        nav_register: "Ro'yxatdan o'tish",
+        nav_logout: "Chiqish",
+        search_placeholder: "Apple mahsulotlarini qidiring...",
+        ribbon_text: "Yangi Apple qurilmalarini 0% muddatli to'lov va bepul yetkazib berish bilan xarid qiling.",
+        ribbon_cta: "Batafsil ›",
+        hero_badge: "YANGI AVLOD TITANIUM",
+        hero_subtitle: "Apple Intelligence uchun yaratilgan. A18 Pro chipi va 4K 120 kadr/s Dolby Vision kamerasi bilan cheksiz imkoniyatlar.",
+        hero_price: "$999 dan boshlab yoki oyiga $41.62 dan",
+        btn_learn_more: "Batafsil",
+        btn_buy_now: "Sotib olish",
+        mac_eyebrow: "M4 PRO VA M4 MAX",
+        mac_desc: "Aql bovar qilmas tezlik. 24 soatgacha batareya quvvati va Liquid Retina XDR displeyi bilan professional darajadagi kuch.",
+        ipad_tag: "ULTRA YUPQA. M4 CHIPI.",
+        ipad_desc: "Tandem OLED displeyi va Apple Pencil Pro qo'llab-quvvatlovi bilan ijodkorlikning yangi cho'qqisi.",
+        ipad_price: "$999 dan boshlab",
+        iphone16_tag: "KAMERA BOSHQARUVI",
+        iphone16_desc: "Yorqin ranglar, A18 chipi, Action tugmasi va kun bo'yi yetadigan quvvat.",
+        iphone16_price: "$799 dan boshlab",
+        watch_tag: "SERIES 10",
+        watch_desc: "Eng katta displey va eng yupqa korpus. Sog'liq va sport ko'rsatkichlarini aniq kuzatish.",
+        watch_price: "$399 dan boshlab",
+        airpods_tag: "ADAPTIVE AUDIO",
+        airpods_desc: "2 barobar kuchli faol shovqinni bostirish va fazoviy ovoz texnologiyasi.",
+        airpods_price: "$249",
+        support_heading: "Apple Store va Rasmiy Yordam",
+        support_subheading: "Har bir bosqichda siz bilanmiz — tanlovdan tortib texnik xizmatgacha.",
+        exp1_title: "Tezkor va Bepul Yetkazib Berish",
+        exp1_desc: "Barcha buyurtmalar O'zbekiston va MDH bo'ylab sug'urtalangan holda eshigingizgacha bepul yetkaziladi.",
+        exp1_cta: "Savatni ko'rish ›",
+        exp2_title: "AppleCare+ Rasmiy Kafolat",
+        exp2_desc: "2 yillik xalqaro rasmiy kafolat, 24/7 mutaxassislar maslahati va original ehtiyot qismlar.",
+        exp2_cta: "Apple ID yaratish ›",
+        exp3_title: "Apple Trade In Dasturi",
+        exp3_desc: "Eski qurilmangizni topshiring va yangi iPhone yoki MacBook xaridi uchun katta chegirmaga ega bo'ling.",
+        exp3_cta: "Narxni hisoblash ›",
+        footer_note: "1. Narxlar AQSH dollarida ko'rsatilgan. Apple Intelligence funksiyalari iOS 18, iPadOS 18 va macOS Sequoia tizimlarida mavjud. Batareya ishlash vaqti foydalanish sharoitiga qarab farq qilishi mumkin.",
+        footer_tagline: "Kelajak texnologiyalari. Minimalistik dizayn va mukammal ekotizim.",
+        footer_col_products: "Mahsulotlar",
+        footer_col_quick: "Tezkor havolalar",
+        footer_col_support: "Xizmatlar va Yordam",
+        footer_col_legal: "Huquqiy ma'lumot",
+        footer_delivery: "Yetkazib berish",
+        footer_warranty: "Kafolat shartlari",
+        footer_privacy: "Maxfiylik siyosati",
+        footer_terms: "Foydalanish shartlari",
+        footer_cookies: "Cookie fayllar",
+        footer_copyright: "Copyright © 2026 Apple Inc. Barcha huquqlar himoyalangan.",
+        reg_title: "Apple ID yaratish",
+        reg_subtitle: "Barcha Apple xizmatlaridan foydalanish uchun bitta hisob yetarli.",
+        login_title: "Apple ID bilan kirish",
+        login_subtitle: "Shaxsiy kabinet va buyurtmalaringizni boshqaring.",
+        field_fullname: "To'liq ism-sharifingiz",
+        ph_fullname: "Masalan: Sardor Karimov",
+        field_email: "Elektron pochta",
+        field_phone: "Telefon raqami",
+        field_password: "Parol",
+        ph_password: "Kamida 8 ta belgi",
+        field_confirm_password: "Parolni tasdiqlang",
+        ph_confirm_password: "Parolni qayta kiriting",
+        field_terms: "Men Apple foydalanish shartlari va Maxfiylik siyosatiga roziman.",
+        btn_register_submit: "Ro'yxatdan o'tish",
+        have_account: "Hisobingiz bormi?",
+        btn_login_link: "Kirish",
+        btn_login_submit: "Apple ID bilan kirish",
+        no_account: "Apple ID hisobingiz yo'qmi?",
+        btn_register_link: "Ro'yxatdan o'tish",
+        bag_title: "Xarid savatchasi",
+        bag_empty: "Savatchangiz hozircha bo'sh.",
+        bag_total: "Jami:",
+        bag_checkout: "Buyurtmani rasmiylashtirish",
+        err_required: "Ushbu maydonni to'ldirish majburiy",
+        err_email: "Elektron pochta formati noto'g'ri",
+        err_phone: "To'g'ri telefon raqamini kiriting",
+        err_pass_len: "Parol kamida 8 ta belgidan iborat bo'lishi kerak",
+        err_pass_match: "Parollar bir-biriga mos kelmadi",
+        err_terms: "Shartlarga rozilik bildirishingiz shart",
+        toast_added: "savatchaga qo'shildi",
+        toast_reg_success: "Tabriklaymiz! Apple ID muvaffaqiyatli yaratildi.",
+        toast_login_success: "Xush kelibsiz! Tizimga kirdingiz.",
+        toast_logout: "Tizimdan chiqdingiz.",
+        toast_checkout: "Buyurtmangiz qabul qilindi! Tez orada operator bog'lanadi.",
+        toast_privacy: "Apple Maxfiylik siyosati: Ma'lumotlaringiz shifrlangan holda himoyalanadi.",
+        toast_terms: "Apple Foydalanish shartlari: Rasmiy kafolat va servis qoidalari amal qiladi.",
+        toast_cookies: "Cookie sozlamalari: Til va savatcha ma'lumotlari saqlanmoqda."
+      },
+      ru: {
+        nav_store: "Магазин",
+        nav_mac: "Mac",
+        nav_ipad: "iPad",
+        nav_iphone: "iPhone",
+        nav_watch: "Watch",
+        nav_airpods: "AirPods",
+        nav_support: "Поддержка",
+        nav_register: "Регистрация",
+        nav_logout: "Выйти",
+        search_placeholder: "Поиск продуктов Apple...",
+        ribbon_text: "Покупайте новые устройства Apple в рассрочку 0% и с бесплатной доставкой.",
+        ribbon_cta: "Подробнее ›",
+        hero_badge: "НОВОЕ ПОКОЛЕНИЕ ТИТАНА",
+        hero_subtitle: "Создан для Apple Intelligence. Чип A18 Pro и съёмка 4K 120 кадров/с в Dolby Vision открывают безграничные возможности.",
+        hero_price: "От $999 или от $41.62/мес.",
+        btn_learn_more: "Подробнее",
+        btn_buy_now: "Купить",
+        mac_eyebrow: "M4 PRO И M4 MAX",
+        mac_desc: "Невероятная скорость. До 24 часов работы от аккумулятора и дисплей Liquid Retina XDR для профессиональных задач.",
+        ipad_tag: "УЛЬТРАТОНКИЙ. ЧИП M4.",
+        ipad_desc: "Дисплей Tandem OLED и поддержка Apple Pencil Pro — новая вершина творчества.",
+        ipad_price: "От $999",
+        iphone16_tag: "УПРАВЛЕНИЕ КАМЕРОЙ",
+        iphone16_desc: "Яркие цвета, чип A18, кнопка действия и заряд на весь день.",
+        iphone16_price: "От $799",
+        watch_tag: "SERIES 10",
+        watch_desc: "Самый большой дисплей и самый тонкий корпус. Точный мониторинг здоровья и тренировок.",
+        watch_price: "От $399",
+        airpods_tag: "ADAPTIVE AUDIO",
+        airpods_desc: "В 2 раза более эффективное активное шумоподавление и пространственное аудио.",
+        airpods_price: "$249",
+        support_heading: "Apple Store и Официальная Поддержка",
+        support_subheading: "Мы рядом на каждом этапе — от выбора устройства до сервисного обслуживания.",
+        exp1_title: "Быстрая и Бесплатная Доставка",
+        exp1_desc: "Все заказы доставляются бесплатно до вашей двери со страховкой по Узбекистану и СНГ.",
+        exp1_cta: "Открыть корзину ›",
+        exp2_title: "Официальная Гарантия AppleCare+",
+        exp2_desc: "2 года международной гарантии, круглосуточная поддержка экспертов и оригинальные запчасти.",
+        exp2_cta: "Создать Apple ID ›",
+        exp3_title: "Программа Apple Trade In",
+        exp3_desc: "Сдайте старое устройство и получите выгодную скидку на покупку нового iPhone или MacBook.",
+        exp3_cta: "Рассчитать стоимость ›",
+        footer_note: "1. Цены указаны в долларах США. Функции Apple Intelligence доступны в iOS 18, iPadOS 18 и macOS Sequoia. Время работы от аккумулятора зависит от условий использования.",
+        footer_tagline: "Технологии будущего. Минималистичный дизайн и безупречная экосистема.",
+        footer_col_products: "Продукты",
+        footer_col_quick: "Быстрые ссылки",
+        footer_col_support: "Сервис и Поддержка",
+        footer_col_legal: "Правовая информация",
+        footer_delivery: "Доставка и оплата",
+        footer_warranty: "Условия гарантии",
+        footer_privacy: "Политика конфиденциальности",
+        footer_terms: "Условия использования",
+        footer_cookies: "Использование cookies",
+        footer_copyright: "Copyright © 2026 Apple Inc. Все права защищены.",
+        reg_title: "Создать Apple ID",
+        reg_subtitle: "Одна учётная запись для доступа ко всем сервисам Apple.",
+        login_title: "Вход с Apple ID",
+        login_subtitle: "Управляйте личным кабинетом и вашими заказами.",
+        field_fullname: "Имя и фамилия",
+        ph_fullname: "Например: Александр Иванов",
+        field_email: "Электронная почта",
+        field_phone: "Номер телефона",
+        field_password: "Пароль",
+        ph_password: "Минимум 8 символов",
+        field_confirm_password: "Подтвердите пароль",
+        ph_confirm_password: "Повторите пароль",
+        field_terms: "Я принимаю Условия использования и Политику конфиденциальности Apple.",
+        btn_register_submit: "Зарегистрироваться",
+        have_account: "Уже есть аккаунт?",
+        btn_login_link: "Войти",
+        btn_login_submit: "Войти с Apple ID",
+        no_account: "Нет учётной записи Apple ID?",
+        btn_register_link: "Регистрация",
+        bag_title: "Корзина покупок",
+        bag_empty: "Ваша корзина пока пуста.",
+        bag_total: "Итого:",
+        bag_checkout: "Оформить заказ",
+        err_required: "Это поле обязательно для заполнения",
+        err_email: "Некорректный формат электронной почты",
+        err_phone: "Введите корректный номер телефона",
+        err_pass_len: "Пароль должен содержать минимум 8 символов",
+        err_pass_match: "Пароли не совпадают",
+        err_terms: "Необходимо принять условия соглашения",
+        toast_added: "добавлен в корзину",
+        toast_reg_success: "Поздравляем! Ваш Apple ID успешно создан.",
+        toast_login_success: "Добро пожаловать! Вы вошли в систему.",
+        toast_logout: "Вы вышли из аккаунта.",
+        toast_checkout: "Ваш заказ принят! Оператор свяжется с вами в ближайшее время.",
+        toast_privacy: "Политика конфиденциальности Apple: Ваши данные надёжно зашифрованы.",
+        toast_terms: "Условия использования Apple: Действует официальная гарантия.",
+        toast_cookies: "Настройки cookies: Язык и корзина сохраняются локально."
+      },
+      en: {
+        nav_store: "Store",
+        nav_mac: "Mac",
+        nav_ipad: "iPad",
+        nav_iphone: "iPhone",
+        nav_watch: "Watch",
+        nav_airpods: "AirPods",
+        nav_support: "Support",
+        nav_register: "Sign Up",
+        nav_logout: "Sign Out",
+        search_placeholder: "Search Apple products...",
+        ribbon_text: "Get 0% APR financing and free express delivery on all new Apple devices.",
+        ribbon_cta: "Learn more ›",
+        hero_badge: "NEXT-GEN TITANIUM",
+        hero_subtitle: "Built for Apple Intelligence. Powered by the A18 Pro chip and 4K 120 fps Dolby Vision video for limitless creativity.",
+        hero_price: "From $999 or $41.62/mo. for 24 mo.",
+        btn_learn_more: "Learn More",
+        btn_buy_now: "Buy Now",
+        mac_eyebrow: "M4 PRO AND M4 MAX",
+        mac_desc: "Mind-blowing speed. Up to 24 hours of battery life and a Liquid Retina XDR display built for pros.",
+        ipad_tag: "THINNEST EVER. M4 CHIP.",
+        ipad_desc: "Tandem OLED display and Apple Pencil Pro support — the ultimate creative studio.",
+        ipad_price: "From $999",
+        iphone16_tag: "CAMERA CONTROL",
+        iphone16_desc: "Vibrant colors, A18 chip, Action button, and a huge leap in battery life.",
+        iphone16_price: "From $799",
+        watch_tag: "SERIES 10",
+        watch_desc: "Our biggest display and thinnest design yet. Advanced health and fitness insights.",
+        watch_price: "From $399",
+        airpods_tag: "ADAPTIVE AUDIO",
+        airpods_desc: "Up to 2x more Active Noise Cancellation and Personalized Spatial Audio.",
+        airpods_price: "$249",
+        support_heading: "Apple Store & Official Support",
+        support_subheading: "With you every step of the way — from choosing your device to expert care.",
+        exp1_title: "Fast & Free Delivery",
+        exp1_desc: "Every order ships free and fully insured right to your doorstep.",
+        exp1_cta: "View Bag ›",
+        exp2_title: "Official AppleCare+ Warranty",
+        exp2_desc: "2 years of international hardware coverage, 24/7 priority access to Apple experts.",
+        exp2_cta: "Create Apple ID ›",
+        exp3_title: "Apple Trade In Program",
+        exp3_desc: "Trade in your eligible device for instant credit toward your next iPhone or MacBook.",
+        exp3_cta: "Estimate Value ›",
+        footer_note: "1. Prices are shown in USD. Apple Intelligence is available on iOS 18, iPadOS 18, and macOS Sequoia. Battery life varies by use and configuration.",
+        footer_tagline: "Future technologies. Minimalist design and a seamless ecosystem.",
+        footer_col_products: "Products",
+        footer_col_quick: "Quick Links",
+        footer_col_support: "Services & Support",
+        footer_col_legal: "Legal",
+        footer_delivery: "Shipping & Delivery",
+        footer_warranty: "Warranty Terms",
+        footer_privacy: "Privacy Policy",
+        footer_terms: "Terms and Conditions",
+        footer_cookies: "Cookie Policy",
+        footer_copyright: "Copyright © 2026 Apple Inc. All rights reserved.",
+        reg_title: "Create Your Apple ID",
+        reg_subtitle: "One account is all you need to access all Apple services.",
+        login_title: "Sign in with Apple ID",
+        login_subtitle: "Manage your personal profile and orders.",
+        field_fullname: "Full Name",
+        ph_fullname: "e.g., Alex Morgan",
+        field_email: "Email Address",
+        field_phone: "Phone Number",
+        field_password: "Password",
+        ph_password: "At least 8 characters",
+        field_confirm_password: "Confirm Password",
+        ph_confirm_password: "Re-enter your password",
+        field_terms: "I agree to Apple's Terms and Conditions and Privacy Policy.",
+        btn_register_submit: "Create Account",
+        have_account: "Already have an Apple ID?",
+        btn_login_link: "Sign In",
+        btn_login_submit: "Sign In",
+        no_account: "Don't have an Apple ID?",
+        btn_register_link: "Sign Up",
+        bag_title: "Shopping Bag",
+        bag_empty: "Your bag is currently empty.",
+        bag_total: "Total:",
+        bag_checkout: "Proceed to Checkout",
+        err_required: "This field is required",
+        err_email: "Please enter a valid email address",
+        err_phone: "Please enter a valid phone number",
+        err_pass_len: "Password must be at least 8 characters",
+        err_pass_match: "Passwords do not match",
+        err_terms: "You must accept the Terms and Conditions",
+        toast_added: "added to your bag",
+        toast_reg_success: "Congratulations! Your Apple ID has been created.",
+        toast_login_success: "Welcome back! You are now signed in.",
+        toast_logout: "You have signed out.",
+        toast_checkout: "Order placed successfully! Our specialist will contact you shortly.",
+        toast_privacy: "Apple Privacy Policy: Your personal data is encrypted and protected.",
+        toast_terms: "Apple Terms & Conditions: Official warranty and service terms apply.",
+        toast_cookies: "Cookie Preferences: Language and bag items are saved locally."
+      }
+    };
+
+    /* ------------------------------------------------------------------------
+       3. STATE MANAGEMENT (LANGUAGE, CART, AUTH)
+       ------------------------------------------------------------------------ */
+    let currentLang = localStorage.getItem("apple_site_lang") || "uz";
+    if (!["uz", "ru", "en"].includes(currentLang)) currentLang = "uz";
+
+    let shoppingBag = JSON.parse(localStorage.getItem("apple_site_bag") || "[]");
+    let currentUser = JSON.parse(localStorage.getItem("apple_site_user") || "null");
+
+    /* ------------------------------------------------------------------------
+       4. LANGUAGE SWITCHER ENGINE
+       ------------------------------------------------------------------------ */
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("apple_site_lang", lang);
+      document.documentElement.lang = lang;
+
+      const dict = translations[lang];
+
+      // Update all static text nodes
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      // Update input placeholders
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) el.placeholder = dict[key];
+      });
+
+      // Update Navbar badge & dropdown active state
+      const langCodeMap = { uz: "UZB", ru: "RUS", en: "ENG" };
+      document.getElementById("currentLangLabel").textContent = langCodeMap[lang];
+
+      document.querySelectorAll(".lang-option").forEach((btn) => {
+        const isMatch = btn.getAttribute("data-lang") === lang;
+        btn.classList.toggle("active", isMatch);
+        btn.querySelector("span:last-child").textContent = isMatch ? "✓" : "";
+      });
+
+      document.querySelectorAll(".mobile-lang-chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.getAttribute("data-lang") === lang);
+      });
+
+      // Sync footer select
+      document.getElementById("footerLangSelect").value = lang;
+
+      // Re-render dynamic bag & search results
+      renderBag();
+      renderSearchResults(document.getElementById("searchInput").value);
+    }
+
+    // Desktop Language Dropdown events
+    const langDropdownBtn = document.getElementById("langDropdownBtn");
+    const langDropdownMenu = document.getElementById("langDropdownMenu");
+
+    langDropdownBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = langDropdownMenu.classList.toggle("open");
+      langDropdownBtn.setAttribute("aria-expanded", isOpen);
+    });
+
+    document.querySelectorAll(".lang-option, .mobile-lang-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.getAttribute("data-lang"));
+        langDropdownMenu.classList.remove("open");
+      });
+    });
+
+    document.getElementById("footerLangSelect").addEventListener("change", (e) => {
+      applyLanguage(e.target.value);
+    });
+
+    document.addEventListener("click", () => {
+      langDropdownMenu.classList.remove("open");
+    });
+
+    /* ------------------------------------------------------------------------
+       5. MOBILE DRAWER & SEARCH OVERLAY
+       ------------------------------------------------------------------------ */
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+
+    function toggleMobileDrawer(forceState) {
+      const next = typeof forceState === "boolean" ? forceState : !mobileDrawer.classList.contains("open");
+      mobileDrawer.classList.toggle("open", next);
+      hamburgerBtn.classList.toggle("open", next);
+      hamburgerBtn.setAttribute("aria-expanded", next);
+      mobileDrawer.setAttribute("aria-hidden", !next);
+      document.body.style.overflow = next ? "hidden" : "";
+    }
+
+    hamburgerBtn.addEventListener("click", () => toggleMobileDrawer());
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => toggleMobileDrawer(false));
+    });
+
+    // Search Overlay
+    const searchOverlay = document.getElementById("searchOverlay");
+    const searchInput = document.getElementById("searchInput");
+
+    document.getElementById("searchToggleBtn").addEventListener("click", () => {
+      toggleMobileDrawer(false);
+      searchOverlay.classList.toggle("open");
+      if (searchOverlay.classList.contains("open")) {
+        renderSearchResults("");
+        setTimeout(() => searchInput.focus(), 100);
+      }
+    });
+
+    document.getElementById("closeSearchBtn").addEventListener("click", () => {
+      searchOverlay.classList.remove("open");
+    });
+
+    function renderSearchResults(query) {
+      const container = document.getElementById("searchResults");
+      const q = query.trim().toLowerCase();
+      const items = Object.values(productsData).filter(
+        (p) => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
+      );
+
+      container.innerHTML = items
+        .map(
+          (item) => `
+          <div class="search-item" onclick="openProductSpec('${item.id}'); document.getElementById('searchOverlay').classList.remove('open');">
+            <img src="${item.img}" alt="${item.name}" />
+            <div class="search-item-info">
+              <h4>${item.name}</h4>
+              <span>$${item.price} • ${item.category}</span>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    searchInput.addEventListener("input", (e) => renderSearchResults(e.target.value));
+
+    /* ------------------------------------------------------------------------
+       6. SHOPPING BAG SYSTEM
+       ------------------------------------------------------------------------ */
+    const bagDrawer = document.getElementById("bagDrawer");
+    const bagBackdrop = document.getElementById("bagBackdrop");
+
+    function openBagDrawer() {
+      toggleMobileDrawer(false);
+      bagDrawer.classList.add("open");
+      bagBackdrop.classList.add("open");
+    }
+
+    function closeBagDrawer() {
+      bagDrawer.classList.remove("open");
+      bagBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("bagToggleBtn").addEventListener("click", openBagDrawer);
+    document.getElementById("closeBagBtn").addEventListener("click", closeBagDrawer);
+    bagBackdrop.addEventListener("click", closeBagDrawer);
+
+    function addToBag(productId) {
+      const product = productsData[productId];
+      if (!product) return;
+
+      const existing = shoppingBag.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        shoppingBag.push({ id: product.id, qty: 1 });
+      }
+
+      saveAndRenderBag();
+      showToast(`${product.name} ${translations[currentLang].toast_added}`, "success");
+    }
+
+    function updateBagQty(productId, delta) {
+      const idx = shoppingBag.findIndex((i) => i.id === productId);
+      if (idx === -1) return;
+
+      shoppingBag[idx].qty += delta;
+      if (shoppingBag[idx].qty <= 0) {
+        shoppingBag.splice(idx, 1);
+      }
+      saveAndRenderBag();
+    }
+
+    function saveAndRenderBag() {
+      localStorage.setItem("apple_site_bag", JSON.stringify(shoppingBag));
+      renderBag();
+    }
+
+    function renderBag() {
+      const container = document.getElementById("bagItemsContainer");
+      const footer = document.getElementById("bagFooter");
+      const badge = document.getElementById("bagBadge");
+      const totalEl = document.getElementById("bagTotalPrice");
+
+      const totalCount = shoppingBag.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = totalCount;
+      badge.classList.toggle("visible", totalCount > 0);
+
+      if (shoppingBag.length === 0) {
+        container.innerHTML = `<div class="bag-empty">${translations[currentLang].bag_empty}</div>`;
+        footer.style.display = "none";
+        return;
+      }
+
+      let totalAmount = 0;
+      container.innerHTML = shoppingBag
+        .map((item) => {
+          const p = productsData[item.id];
+          if (!p) return "";
+          totalAmount += p.price * item.qty;
+          return `
+            <div class="bag-item">
+              <img src="${p.img}" alt="${p.name}" />
+              <div class="bag-item-details">
+                <h4>${p.name}</h4>
+                <p>$${p.price} × ${item.qty} = <strong>$${p.price * item.qty}</strong></p>
+                <div class="qty-controls">
+                  <button class="qty-btn" onclick="updateBagQty('${p.id}', -1)">−</button>
+                  <span>${item.qty}</span>
+                  <button class="qty-btn" onclick="updateBagQty('${p.id}', 1)">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      totalEl.textContent = `$${totalAmount.toLocaleString()}`;
+      footer.style.display = "block";
+    }
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      shoppingBag = [];
+      saveAndRenderBag();
+      closeBagDrawer();
+      showToast(translations[currentLang].toast_checkout, "success");
+    });
+
+    /* ------------------------------------------------------------------------
+       7. PRODUCT SPEC MODAL ("LEARN MORE")
+       ------------------------------------------------------------------------ */
+    const specModal = document.getElementById("specModal");
+
+    function openProductSpec(productId) {
+      const p = productsData[productId];
+      if (!p) return;
+
+      document.getElementById("specModalImg").src = p.img;
+      document.getElementById("specModalTag").textContent = p.category;
+      document.getElementById("specModalTitle").textContent = p.name;
+      document.getElementById("specModalDesc").textContent = p.desc[currentLang];
+      document.getElementById("specModalPrice").textContent = `$${p.price}`;
+
+      const specs = p.specs[currentLang];
+      document.getElementById("specModalList").innerHTML = specs
+        .map((s) => `<li><strong>${s.label}</strong>${s.val}</li>`)
+        .join("");
+
+      const buyBtn = document.getElementById("specModalBuyBtn");
+      buyBtn.onclick = () => {
+        addToBag(productId);
+        specModal.classList.remove("open");
+      };
+
+      specModal.classList.add("open");
+    }
+
+    document.getElementById("closeSpecModalBtn").addEventListener("click", () => {
+      specModal.classList.remove("open");
+    });
+
+    specModal.addEventListener("click", (e) => {
+      if (e.target === specModal) specModal.classList.remove("open");
+    });
+
+    /* ------------------------------------------------------------------------
+       8. REGISTRATION & LOGIN MODAL WITH FULL VALIDATION
+       ------------------------------------------------------------------------ */
+    const authModal = document.getElementById("authModal");
+    const registerForm = document.getElementById("registerForm");
+    const loginForm = document.getElementById("loginForm");
+
+    function openAuthModal(mode = "register") {
+      toggleMobileDrawer(false);
+      switchAuthMode(mode);
+      authModal.classList.add("open");
+    }
+
+    function closeAuthModal() {
+      authModal.classList.remove("open");
+    }
+
+    function switchAuthMode(mode) {
+      const title = document.getElementById("authModalTitle");
+      const subtitle = document.getElementById("authModalSubtitle");
+      const dict = translations[currentLang];
+
+      if (mode === "register") {
+        registerForm.style.display = "block";
+        loginForm.style.display = "none";
+        title.textContent = dict.reg_title;
+        subtitle.textContent = dict.reg_subtitle;
+      } else {
+        registerForm.style.display = "none";
+        loginForm.style.display = "block";
+        title.textContent = dict.login_title;
+        subtitle.textContent = dict.login_subtitle;
+      }
+    }
+
+    document.getElementById("openRegisterBtn").addEventListener("click", () => openAuthModal("register"));
+    document.getElementById("mobileRegisterBtn").addEventListener("click", () => openAuthModal("register"));
+    document.getElementById("closeAuthModalBtn").addEventListener("click", closeAuthModal);
+    document.getElementById("switchToLoginBtn").addEventListener("click", () => switchAuthMode("login"));
+    document.getElementById("switchToRegisterBtn").addEventListener("click", () => switchAuthMode("register"));
+
+    authModal.addEventListener("click", (e) => {
+      if (e.target === authModal) closeAuthModal();
+    });
+
+    // Show / Hide Password Toggles
+    document.querySelectorAll(".toggle-pass-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.getAttribute("data-target"));
+        input.type = input.type === "password" ? "text" : "password";
+      });
+    });
+
+    // Validation Helper
+    function setFieldError(inputEl, errorEl, msg) {
+      if (msg) {
+        inputEl.classList.add("invalid");
+        errorEl.textContent = msg;
+        return false;
+      } else {
+        inputEl.classList.remove("invalid");
+        errorEl.textContent = "";
+        return true;
+      }
+    }
+
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dict = translations[currentLang];
+
+      const fullName = document.getElementById("regFullName");
+      const email = document.getElementById("regEmail");
+      const phone = document.getElementById("regPhone");
+      const password = document.getElementById("regPassword");
+      const confirm = document.getElementById("regConfirmPassword");
+      const terms = document.getElementById("regTerms");
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phoneRegex = /^\+?[0-9\s\-()]{7,18}$/;
+
+      const v1 = setFieldError(fullName, document.getElementById("errFullName"), fullName.value.trim().length < 2 ? dict.err_required : "");
+      const v2 = setFieldError(email, document.getElementById("errEmail"), !emailRegex.test(email.value.trim()) ? dict.err_email : "");
+      const v3 = setFieldError(phone, document.getElementById("errPhone"), !phoneRegex.test(phone.value.trim()) ? dict.err_phone : "");
+      const v4 = setFieldError(password, document.getElementById("errPassword"), password.value.length < 8 ? dict.err_pass_len : "");
+      const v5 = setFieldError(confirm, document.getElementById("errConfirmPassword"), confirm.value !== password.value || !confirm.value ? dict.err_pass_match : "");
+
+      const errTerms = document.getElementById("errTerms");
+      const v6 = terms.checked;
+      errTerms.textContent = v6 ? "" : dict.err_terms;
+
+      if (v1 && v2 && v3 && v4 && v5 && v6) {
+        currentUser = {
+          name: fullName.value.trim(),
+          email: email.value.trim()
+        };
+        localStorage.setItem("apple_site_user", JSON.stringify(currentUser));
+        updateAuthUI();
+        closeAuthModal();
+        registerForm.reset();
+        showToast(dict.toast_reg_success, "success");
+      }
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dict = translations[currentLang];
+      const email = document.getElementById("loginEmail");
+      const password = document.getElementById("loginPassword");
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      const v1 = setFieldError(email, document.getElementById("errLoginEmail"), !emailRegex.test(email.value.trim()) ? dict.err_email : "");
+      const v2 = setFieldError(password, document.getElementById("errLoginPassword"), password.value.length < 8 ? dict.err_pass_len : "");
+
+      if (v1 && v2) {
+        const displayName = email.value.split("@")[0];
+        currentUser = {
+          name: displayName.charAt(0).toUpperCase() + displayName.slice(1),
+          email: email.value.trim()
+        };
+        localStorage.setItem("apple_site_user", JSON.stringify(currentUser));
+        updateAuthUI();
+        closeAuthModal();
+        loginForm.reset();
+        showToast(dict.toast_login_success, "success");
+      }
+    });
+
+    function updateAuthUI() {
+      const regBtn = document.getElementById("openRegisterBtn");
+      const userPill = document.getElementById("desktopUserPill");
+      const mobileRegBtn = document.getElementById("mobileRegisterBtn");
+
+      if (currentUser) {
+        regBtn.style.display = "none";
+        userPill.classList.add("visible");
+        document.getElementById("userDisplayName").textContent = currentUser.name.split(" ")[0];
+        document.getElementById("userAvatarInitial").textContent = currentUser.name.charAt(0).toUpperCase();
+        mobileRegBtn.textContent = `${currentUser.name} (${translations[currentLang].nav_logout})`;
+        mobileRegBtn.onclick = logoutUser;
+      } else {
+        regBtn.style.display = "inline-block";
+        userPill.classList.remove("visible");
+        mobileRegBtn.textContent = translations[currentLang].nav_register;
+        mobileRegBtn.onclick = () => openAuthModal("register");
+      }
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem("apple_site_user");
+      updateAuthUI();
+      toggleMobileDrawer(false);
+      showToast(translations[currentLang].toast_logout, "info");
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", logoutUser);
+
+    /* ------------------------------------------------------------------------
+       9. TOAST NOTIFICATIONS & SCROLL REVEAL
+       ------------------------------------------------------------------------ */
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `<span class="toast-dot"></span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(12px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3400);
+    }
+
+    // Escape key closes open modals/drawers
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAuthModal();
+        closeBagDrawer();
+        specModal.classList.remove("open");
+        searchOverlay.classList.remove("open");
+        toggleMobileDrawer(false);
+      }
+    });
+
+    // IntersectionObserver for smooth entrance animations
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Initialize Application
+    applyLanguage(currentLang);
+    updateAuthUI();
+  </script>
+</body>
+</html>
